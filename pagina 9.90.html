@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detetive por um Dia — Pack de Crimes e Mistérios</title>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Oswald:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0806;
+    --dark: #14100a;
+    --dark2: #1e1810;
+    --gold: #c8a030;
+    --gold-light: #f0c840;
+    --gold-pale: #f5e8b0;
+    --paper: #faf6ee;
+    --paper-dark: #e8e0cc;
+    --red: #8b1a1a;
+    --ink: #14100a;
+    --ink-faded: #4a3a20;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    font-family: 'Courier Prime', monospace;
+    color: var(--paper);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--black);
+    background-image:
+      radial-gradient(ellipse at 50% 0%, rgba(200,160,48,0.12) 0%, transparent 60%),
+      repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(200,160,48,0.015) 40px, rgba(200,160,48,0.015) 41px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .hero-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    opacity: 0.8;
+  }
+
+  .hero-title {
+    font-family: 'Special Elite', serif;
+    font-size: clamp(42px, 8vw, 82px);
+    line-height: 1.05;
+    color: var(--paper);
+    margin-bottom: 16px;
+    text-shadow: 0 0 60px rgba(200,160,48,0.3);
+  }
+
+  .hero-title span { color: var(--gold); }
+
+  .hero-subtitle {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(14px, 2.5vw, 20px);
+    font-weight: 300;
+    letter-spacing: 3px;
+    color: rgba(200,160,48,0.7);
+    margin-bottom: 40px;
+    text-transform: uppercase;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    line-height: 1.8;
+    color: rgba(245,230,180,0.7);
+    max-width: 580px;
+    margin: 0 auto 50px;
+  }
+
+  .hero-divider {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 50px;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    padding: 18px 48px;
+    text-decoration: none;
+    transition: all 0.3s;
+    border: 2px solid var(--gold);
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--gold);
+    box-shadow: 0 0 30px rgba(200,160,48,0.3);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: rgba(200,160,48,0.4);
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ── SEÇÃO GENÉRICA ── */
+  section {
+    padding: 80px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 12px;
+    opacity: 0.7;
+  }
+
+  .section-title {
+    font-family: 'Special Elite', serif;
+    font-size: clamp(28px, 5vw, 48px);
+    text-align: center;
+    color: var(--paper);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .section-title span { color: var(--gold); }
+
+  .section-desc {
+    font-size: 15px;
+    line-height: 1.8;
+    color: rgba(245,230,180,0.6);
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 60px;
+  }
+
+  .divider {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 20px auto 40px;
+  }
+
+  /* ── SEPARADOR FULL WIDTH ── */
+  .section-dark {
+    background: var(--dark2);
+    border-top: 1px solid rgba(200,160,48,0.15);
+    border-bottom: 1px solid rgba(200,160,48,0.15);
+    padding: 80px 20px;
+  }
+
+  /* ── PROPOSTA DE VALOR ── */
+  .value-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 20px;
+  }
+
+  .value-card {
+    text-align: center;
+    padding: 32px 24px;
+    border: 1px solid rgba(200,160,48,0.2);
+    background: rgba(200,160,48,0.03);
+    transition: all 0.3s;
+  }
+
+  .value-card:hover {
+    border-color: var(--gold);
+    background: rgba(200,160,48,0.07);
+    transform: translateY(-4px);
+  }
+
+  .value-icon {
+    font-size: 36px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .value-card h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .value-card p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: rgba(245,230,180,0.6);
+  }
+
+  /* ── CASOS ── */
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  .case-card {
+    display: flex;
+    gap: 16px;
+    padding: 20px;
+    border: 1px solid rgba(200,160,48,0.15);
+    background: rgba(200,160,48,0.03);
+    align-items: flex-start;
+    transition: all 0.3s;
+  }
+
+  .case-card:hover {
+    border-color: rgba(200,160,48,0.4);
+    background: rgba(200,160,48,0.06);
+  }
+
+  .case-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: rgba(200,160,48,0.25);
+    line-height: 1;
+    min-width: 44px;
+  }
+
+  .case-info { flex: 1; }
+
+  .case-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--paper);
+    margin-bottom: 4px;
+  }
+
+  .case-meta {
+    font-size: 11px;
+    color: rgba(200,160,48,0.6);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .case-desc {
+    font-size: 12px;
+    line-height: 1.6;
+    color: rgba(245,230,180,0.5);
+  }
+
+  .case-level {
+    font-size: 11px;
+    padding: 2px 8px;
+    border: 1px solid;
+    display: inline-block;
+    margin-top: 8px;
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 1px;
+  }
+
+  .level-i { color: #4aaa4a; border-color: #4aaa4a; }
+  .level-m { color: #c8a030; border-color: #c8a030; }
+  .level-d { color: #cc4444; border-color: #cc4444; }
+  .level-f { color: #f0c840; border-color: #f0c840; }
+
+  /* ── O QUE VEM NO PACK ── */
+  .includes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .include-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 16px;
+    border-left: 3px solid var(--gold);
+    background: rgba(200,160,48,0.04);
+  }
+
+  .include-icon { font-size: 20px; flex-shrink: 0; }
+
+  .include-text h4 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--paper);
+    margin-bottom: 4px;
+  }
+
+  .include-text p {
+    font-size: 12px;
+    line-height: 1.6;
+    color: rgba(245,230,180,0.5);
+  }
+
+  /* ── PARA QUEM É ── */
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 20px;
+  }
+
+  .audience-card {
+    text-align: center;
+    padding: 28px 20px;
+    background: rgba(200,160,48,0.04);
+    border-top: 3px solid var(--gold);
+  }
+
+  .audience-card .icon { font-size: 32px; margin-bottom: 12px; display: block; }
+  .audience-card h3 { font-family: 'Oswald', sans-serif; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  .audience-card p { font-size: 12px; line-height: 1.7; color: rgba(245,230,180,0.5); }
+
+  /* ── DEPOIMENTOS ── */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 20px;
+  }
+
+  .testimonial {
+    padding: 28px 24px;
+    border: 1px solid rgba(200,160,48,0.15);
+    position: relative;
+    background: rgba(200,160,48,0.03);
+  }
+
+  .testimonial::before {
+    content: '"';
+    font-family: 'Special Elite', serif;
+    font-size: 60px;
+    color: rgba(200,160,48,0.15);
+    position: absolute;
+    top: 10px;
+    left: 20px;
+    line-height: 1;
+  }
+
+  .testimonial p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(245,230,180,0.65);
+    margin-bottom: 16px;
+    padding-top: 20px;
+  }
+
+  .testimonial-author {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+
+  /* ── PRICING ── */
+  .pricing-box {
+    max-width: 560px;
+    margin: 0 auto;
+    text-align: center;
+    border: 2px solid var(--gold);
+    padding: 50px 40px;
+    position: relative;
+    background: rgba(200,160,48,0.04);
+  }
+
+  .pricing-box::before {
+    content: '★ OFERTA DE LANÇAMENTO ★';
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    padding: 4px 16px;
+    white-space: nowrap;
+    font-weight: 700;
+  }
+
+  .pricing-title {
+    font-family: 'Special Elite', serif;
+    font-size: 28px;
+    color: var(--paper);
+    margin-bottom: 8px;
+  }
+
+  .pricing-subtitle {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(200,160,48,0.5);
+    margin-bottom: 32px;
+  }
+
+  .price-value {
+    font-family: 'Oswald', sans-serif;
+    font-size: 72px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .price-value .currency {
+    font-size: 32px;
+    vertical-align: super;
+  }
+
+  .price-note {
+    font-size: 12px;
+    color: rgba(245,230,180,0.4);
+    margin-bottom: 32px;
+    letter-spacing: 1px;
+  }
+
+  .pricing-features {
+    list-style: none;
+    margin-bottom: 36px;
+    text-align: left;
+  }
+
+  .pricing-features li {
+    padding: 8px 0;
+    border-bottom: 1px dashed rgba(200,160,48,0.15);
+    font-size: 13px;
+    color: rgba(245,230,180,0.7);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .pricing-features li::before {
+    content: '✓';
+    color: var(--gold);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .guarantee {
+    margin-top: 24px;
+    font-size: 12px;
+    color: rgba(245,230,180,0.4);
+    letter-spacing: 1px;
+  }
+
+  /* ── FAQ ── */
+  .faq-list { margin-top: 20px; }
+
+  .faq-item {
+    border-bottom: 1px solid rgba(200,160,48,0.1);
+    padding: 20px 0;
+  }
+
+  .faq-q {
+    font-family: 'Oswald', sans-serif;
+    font-size: 15px;
+    letter-spacing: 1px;
+    color: var(--paper);
+    margin-bottom: 10px;
+    display: flex;
+    gap: 12px;
+  }
+
+  .faq-q::before {
+    content: '?';
+    color: var(--gold);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .faq-a {
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(245,230,180,0.55);
+    padding-left: 22px;
+  }
+
+  /* ── FOOTER / CTA FINAL ── */
+  .cta-final {
+    background: var(--dark2);
+    border-top: 1px solid rgba(200,160,48,0.2);
+    padding: 100px 20px;
+    text-align: center;
+  }
+
+  .footer {
+    background: var(--black);
+    border-top: 1px solid rgba(200,160,48,0.1);
+    padding: 30px 20px;
+    text-align: center;
+    font-size: 12px;
+    color: rgba(200,160,48,0.3);
+    letter-spacing: 2px;
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--gold);
+    padding: 24px 20px;
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+  }
+
+  .stat-item {
+    text-align: center;
+    color: var(--black);
+  }
+
+  .stat-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    display: block;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  /* ── RESPONSIVO ── */
+  @media (max-width: 700px) {
+    .value-grid { grid-template-columns: 1fr; }
+    .cases-grid { grid-template-columns: 1fr; }
+    .includes-grid { grid-template-columns: 1fr; }
+    .audience-grid { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .stats-bar { gap: 30px; }
+    .pricing-box { padding: 40px 24px; }
+    section { padding: 60px 20px; }
+  }
+
+  @media print { body { background: white; color: black; } }
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <h1 class="hero-title">Detetive<br><span>por um Dia</span></h1>
+  <div class="hero-subtitle">10 Casos. 3 Níveis. Uma Missão.</div>
+  <div class="hero-divider"></div>
+  <p class="hero-desc">
+    Pistas reais. Documentos falsos. Suspeitos com segredos. Você tem tudo que precisa — menos a resposta. Será que você consegue resolver antes de abrir o gabarito?
+  </p>
+  <div id="vsl-container" style="width:100%; max-width:640px; margin: 0 auto 32px;">
+    <script src="https://fast.wistia.com/player.js" async></script>
+    <script src="https://fast.wistia.com/embed/gx4qefhuql.js" async type="module"></script>
+    <style>wistia-player[media-id='gx4qefhuql']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/gx4qefhuql/swatch'); display: block; filter: blur(5px); padding-top:56.25%; }</style>
+    <wistia-player id="wistia-video" media-id="gx4qefhuql" aspect="1.7777777777777777"></wistia-player>
+  </div>
+
+  <!-- Botão que aparece no fim do vídeo -->
+  <div id="cta-vsl" style="display:none; text-align:center; margin-bottom: 32px; animation: fadeIn 0.8s ease;">
+    <a href="https://pay.kiwify.com.br/UNquxVF" target="_blank" class="btn-primary">Começar a Investigar</a>
+  </div>
+
+  <script>
+    // Botão aparece 60 segundos após a pessoa abrir o site
+    setTimeout(function() {
+      document.getElementById("cta-vsl").style.display = "block";
+    }, 60000);
+  </script>
+  <div class="hero-scroll">↓ &nbsp; Descubra mais &nbsp; ↓</div>
+</div>
+
+<!-- ══ STATS BAR ══ -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-num">10</span>
+    <span class="stat-label">Casos completos</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">3</span>
+    <span class="stat-label">Níveis de dificuldade</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">+80</span>
+    <span class="stat-label">Documentos e pistas</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">100%</span>
+    <span class="stat-label">Digital — acesso imediato</span>
+  </div>
+</div>
+
+<!-- ══ O QUE É ══ -->
+<section id="produto">
+  <h2 class="section-title">Um jogo de <span>detetive</span><br>na palma da mão</h2>
+  <div class="divider"></div>
+  <p class="section-desc">
+    Cada caso é um dossiê completo: briefing policial, ficha de suspeitos, evidências físicas, depoimentos com contradições — e um gabarito selado para conferir se você acertou. Sem aplicativo. Sem internet. Imprima ou leia na tela.
+  </p>
+
+  <div class="value-grid">
+    <div class="value-card">
+      <span class="value-icon">🔍</span>
+      <h3>Investigação Real</h3>
+      <p>Cada caso foi construído com lógica forense real — laudo, linha do tempo, análise de alibi. Você não adivinha: você deduz.</p>
+    </div>
+    <div class="value-card">
+      <span class="value-icon">📁</span>
+      <h3>Dossiê Completo</h3>
+      <p>Cada caso tem entre 11 e 15 documentos: relatório policial, ficha de suspeitos, evidências, depoimentos e gabarito.</p>
+    </div>
+    <div class="value-card">
+      <span class="value-icon">🎯</span>
+      <h3>Dificuldade Progressiva</h3>
+      <p>Do iniciante ao impossível — 3 casos para quem está começando, 4 para investigadores experientes e 3 para quem não tem medo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ OS 10 CASOS ══ -->
+<div class="section-dark">
+  <section style="padding: 0;">
+    <div class="section-label">Os casos</div>
+    <h2 class="section-title">10 crimes.<br><span>Nenhuma resposta fácil.</span></h2>
+    <div class="divider"></div>
+
+    <div class="cases-grid">
+
+      <div class="case-card">
+        <div class="case-num">01</div>
+        <div class="case-info">
+          <div class="case-title">A Morte na Cobertura</div>
+          <div class="case-meta">Assassinato · Apartamento · São Paulo</div>
+          <div class="case-desc">Um empresário envenenado em sua festa. A porta trancada por dentro. Quatro convidados. Um copo de uísque.</div>
+          <span class="case-level level-i">🟢 Iniciante</span>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-num">02</div>
+        <div class="case-info">
+          <div class="case-title">O Desaparecimento na Vertex</div>
+          <div class="case-meta">Desaparecimento · Escritório · São Paulo</div>
+          <div class="case-desc">Uma analista financeira some com provas de fraude. O computador dela foi acessado às 23h47 — mas ela não estava lá.</div>
+          <span class="case-level level-i">🟢 Iniciante</span>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-num">03</div>
+        <div class="case-info">
+          <div class="case-title">O Roubo na Mansão Carvalho</div>
+          <div class="case-meta">Roubo · Festa privada · Campinas</div>
+          <div class="case-desc">Um colar de R$ 2 milhões some do cofre durante uma festa. A senha foi digitada corretamente. Alguém da família traiu.</div>
+          <span class="case-level level-i">🟢 Iniciante</span>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-num">04</div>
+        <div class="case-info">
+          <div class="case-title">A Morte na Fazenda Serrano</div>
+          <div class="case-meta">Assassinato · Fazenda isolada · MG</div>
+          <div class="case-desc">O patriarca é morto no celeiro. Sem sinal de celular. Cinco suspeitos. Todos têm alibi — mas um mente.</div>
+          <span class="case-level level-m">🟡 Investigador</span>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-num">05</div>
+        <div class="case-info">
+          <div class="case-title">O Roubo no Museu Imperial</div>
+          <div class="case-meta">Roubo · Museu · São Paulo</div>
+          <div class="case-desc">Um quadro de R$ 4,5 mi some com câmeras funcionando. O ladrão conhecia cada detalhe do sistema de segurança por dentro.</div>
+          <span class="case-level level-m">🟡 Investigador</span>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-num">06</div>
+        <div class="case-info">
+          <div class="case-title">O Desaparecimento no Cruzeiro</div>
+          <div class="case-meta">Desaparecimento · Navio · Atlântico Sul</div>
+          <div class="case-desc">400km do litoral. Um empresário some do convés. O navio estava em alto mar. Ninguém saiu — mas ele não está mais lá.</div>
+          <span class="case-level level-m">🟡 Investigador</span>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-num">07</div>
+        <div class="case-info">
+          <div class="case-title">A Morte no Campus Minerva</div>
+          <div class="case-meta">Assassinato · Universidade · BH</div>
+          <div class="case-desc">Um professor morto na sala trancada. Quatro suspeitos com alibi perfeito. Três pistas falsas plantadas. Uma falha lógica oculta.</div>
+          <span class="case-level level-d">🔴 Detetive-Chefe</span>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-num">08</div>
+        <div class="case-info">
+          <div class="case-title">O Roubo no Cassino Royal Noir</div>
+          <div class="case-meta">Roubo · Cassino · São Paulo</div>
+          <div class="case-desc">52 câmeras. Biometria dupla. Alarme ativo. O diamante de R$ 18 mi sumiu sem que nada fosse ativado. Como?</div>
+          <span class="case-level level-d">🔴 Detetive-Chefe</span>
+        </div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-num">09</div>
+        <div class="case-info">
+          <div class="case-title">O Desaparecimento no Altavista</div>
+          <div class="case-meta">Desaparecimento · Condomínio · Rio de Janeiro</div>
+          <div class="case-desc">34 câmeras. Portaria 24h. Ela entrou. Nunca saiu. O apartamento estava trancado por dentro. Mas ela não estava lá.</div>
+          <span class="case-level level-d">🔴 Detetive-Chefe</span>
+        </div>
+      </div>
+
+      <div class="case-card" style="border-color: rgba(200,160,48,0.5); background: rgba(200,160,48,0.06);">
+        <div class="case-num" style="color: rgba(200,160,48,0.5);">10</div>
+        <div class="case-info">
+          <div class="case-title" style="color: var(--gold);">A Morte no Expresso Diamantina</div>
+          <div class="case-meta">Assassinato · Trem de luxo · SP → Belém</div>
+          <div class="case-desc">O caso final. Um trem em movimento. Seis suspeitos. Todos têm alibi. Quatro pistas falsas. Um plano genial. E você.</div>
+          <span class="case-level level-f">🏆 Além do Detetive-Chefe</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- ══ O QUE VEM NO PACK ══ -->
+<section>
+  <div class="section-label">O que você recebe</div>
+  <h2 class="section-title">Tudo que um <span>detetive</span> precisa</h2>
+  <div class="divider"></div>
+
+  <div class="includes-grid">
+    <div class="include-item">
+      <div class="include-icon">📋</div>
+      <div class="include-text">
+        <h4>Relatório Policial</h4>
+        <p>Cada caso começa com um boletim de ocorrência real — hora, local, vítima e o contexto completo do crime.</p>
+      </div>
+    </div>
+    <div class="include-item">
+      <div class="include-icon">🗂️</div>
+      <div class="include-text">
+        <h4>Dossiê de Suspeitos</h4>
+        <p>Fichas detalhadas com motivo, alibi, ocupação e relação com a vítima — de 4 a 6 suspeitos por caso.</p>
+      </div>
+    </div>
+    <div class="include-item">
+      <div class="include-icon">🔬</div>
+      <div class="include-text">
+        <h4>Evidências Físicas e Digitais</h4>
+        <p>De 6 a 10 evidências por caso: objetos, câmeras, laudos, mensagens, registros bancários e mais.</p>
+      </div>
+    </div>
+    <div class="include-item">
+      <div class="include-icon">🗣️</div>
+      <div class="include-text">
+        <h4>Depoimentos com Contradições</h4>
+        <p>Cada suspeito fala — e cada fala esconde algo. Encontrar a mentira é parte da investigação.</p>
+      </div>
+    </div>
+    <div class="include-item">
+      <div class="include-icon">🗺️</div>
+      <div class="include-text">
+        <h4>Mapas e Plantas</h4>
+        <p>Casos com mapa do local do crime — mansões, navios, trens, museus — com posições e câmeras marcadas.</p>
+      </div>
+    </div>
+    <div class="include-item">
+      <div class="include-icon">✍️</div>
+      <div class="include-text">
+        <h4>Ficha de Resolução</h4>
+        <p>Espaço para anotar suas conclusões antes de conferir — com sistema de pontuação por detalhe resolvido.</p>
+      </div>
+    </div>
+    <div class="include-item">
+      <div class="include-icon">🔒</div>
+      <div class="include-text">
+        <h4>Gabarito Selado</h4>
+        <p>A solução completa com a reconstituição do crime, explicação das pistas e análise dos inocentes.</p>
+      </div>
+    </div>
+    <div class="include-item">
+      <div class="include-icon">📱</div>
+      <div class="include-text">
+        <h4>Funciona em Qualquer Tela</h4>
+        <p>Abra no celular, tablet ou computador — ou imprima e monte seu mural de investigação em casa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PARA QUEM É ══ -->
+<div class="section-dark">
+  <section style="padding: 0;">
+    <div class="section-label">Para quem é</div>
+    <h2 class="section-title">Feito para quem <span>pensa</span></h2>
+    <div class="divider"></div>
+
+    <div class="audience-grid">
+      <div class="audience-card">
+        <span class="icon">🧠</span>
+        <h3>Amantes de Mistério</h3>
+        <p>Fãs de true crime, filmes de detetive e livros policiais vão adorar investigar casos originais com lógica real.</p>
+      </div>
+      <div class="audience-card">
+        <span class="icon">👨‍👩‍👧</span>
+        <h3>Casais e Grupos</h3>
+        <p>Perfeito para resolver em conjunto — cada um lê um documento diferente e compara conclusões antes do gabarito.</p>
+      </div>
+      <div class="audience-card">
+        <span class="icon">🎁</span>
+        <h3>Presente Diferente</h3>
+        <p>Uma experiência única para dar de presente — diferente de tudo que existe no mercado, entrega imediata.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══ DEPOIMENTOS ══ -->
+<section>
+  <div class="section-label">O que dizem</div>
+  <h2 class="section-title">Quem investigou,<br><span>aprovou</span></h2>
+  <div class="divider"></div>
+
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <p>Resolvi o Caso 01 com meu marido numa sexta à noite. Demoramos 2 horas e ainda erramos quem era a culpada. Perfeito.</p>
+      <div class="testimonial-author">— Ana C., São Paulo</div>
+    </div>
+    <div class="testimonial">
+      <p>Os casos difíceis são realmente difíceis. O caso do trem me deixou completamente perdida até o final. Adorei cada minuto.</p>
+      <div class="testimonial-author">— Fernanda R., BH</div>
+    </div>
+    <div class="testimonial">
+      <p>Comprei como presente para meu namorado. Acabamos os 10 casos juntos num fim de semana. Já queremos mais.</p>
+      <div class="testimonial-author">— Juliana M., Rio de Janeiro</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PREÇO ══ -->
+<div class="section-dark" id="preco">
+  <section style="padding: 0;">
+    <div class="section-label">Oferta exclusiva</div>
+    <h2 class="section-title">Desconto especial<br><span>para você.</span></h2>
+    <div class="divider"></div>
+
+    <p style="text-align:center; font-size:15px; line-height:1.8; color:rgba(245,230,180,0.6); max-width:520px; margin: 0 auto 40px;">
+      Você chegou até aqui por um motivo. Por isso estamos liberando o Pack Completo com <strong style="color:var(--gold)">90% de desconto</strong> — de R$ 97,00 por apenas R$ 9,90. Essa oferta não estará disponível em nenhum outro lugar.
+    </p>
+
+    <div class="pricing-box">
+      <div class="pricing-title">Pack Completo</div>
+      <div class="pricing-subtitle">Detetive por um Dia — 10 Casos</div>
+
+      <div style="margin-bottom: 8px;">
+        <span style="font-family: 'Oswald', sans-serif; font-size: 22px; color: rgba(245,230,180,0.35); text-decoration: line-through;">De R$ 97,00</span>
+      </div>
+      <div style="font-family: 'Oswald', sans-serif; font-size: 13px; letter-spacing: 2px; color: var(--gold); margin-bottom: 8px; text-transform: uppercase;">✦ Desconto exclusivo — 90% off ✦</div>
+      <div class="price-value">
+        <span class="currency">R$</span> 9
+        <span style="font-size: 28px;">,90</span>
+      </div>
+      <div class="price-note">Pagamento único · Entrega imediata em PDF · 10 arquivos prontos para usar</div>
+
+      <ul class="pricing-features">
+        <li>10 casos completos em PDF (3 níveis de dificuldade)</li>
+        <li>+80 documentos, pistas e evidências</li>
+        <li>Mapas e plantas dos locais do crime</li>
+        <li>Laudos periciais e logs de câmera</li>
+        <li>Fichas de resolução com pontuação</li>
+        <li>Gabaritos completos com reconstituição</li>
+        <li>Imprima ou leia na tela — funciona offline</li>
+        <li>Acesso vitalício — sem prazo de validade</li>
+      </ul>
+
+      <a href="https://pay.kiwify.com.br/UNquxVF" target="_blank" class="btn-primary">Garantir meu Desconto Agora</a>
+
+      <div class="guarantee">🔒 Compra segura via Kiwify · PDF entregue imediatamente por e-mail</div>
+    </div>
+  </section>
+</div>
+
+<!-- ══ FAQ ══ -->
+<section>
+  <div class="section-label">Dúvidas</div>
+  <h2 class="section-title">Perguntas <span>frequentes</span></h2>
+  <div class="divider"></div>
+
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q">Como recebo o produto após a compra?</div>
+      <div class="faq-a">Imediatamente após o pagamento você recebe um e-mail com o link para download dos 10 arquivos em PDF. Basta salvar no seu dispositivo — sem prazo de validade.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Precisa de internet para usar?</div>
+      <div class="faq-a">Não. Os PDFs ficam salvos no seu dispositivo e funcionam completamente offline. Leia na tela ou imprima — como preferir.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Os casos podem ser jogados em grupo?</div>
+      <div class="faq-a">Sim — e é ainda mais divertido. Uma pessoa pode ser o "delegado" que lê os documentos em voz alta, enquanto o grupo debate as pistas. Ou cada um recebe um documento diferente e precisa compartilhar as informações.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Qual é a duração de cada caso?</div>
+      <div class="faq-a">Os casos iniciantes levam entre 30 e 60 minutos. Os de nível investigador, entre 60 e 90 minutos. Os de nível Detetive-Chefe podem levar mais de 2 horas para quem quer resolver sem ajuda.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Os casos são adequados para crianças?</div>
+      <div class="faq-a">O pack foi desenvolvido para jovens adultos e adultos (a partir de 16 anos). Os casos envolvem temas como assassinato e crimes financeiros, tratados de forma não gráfica — mas não são indicados para crianças pequenas.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Haverá novos casos no futuro?</div>
+      <div class="faq-a">Sim! Quem comprar este pack terá desconto especial nos packs futuros. Cadastre seu e-mail após a compra para ser avisado primeiro.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA FINAL ══ -->
+<div class="cta-final">
+  <div style="max-width: 600px; margin: 0 auto; text-align: center;">
+    <div class="section-label">Pronto para investigar?</div>
+    <h2 class="section-title" style="margin-bottom: 20px;">O crime aconteceu.<br><span>Só falta o detetive.</span></h2>
+    <div class="divider"></div>
+    <p style="font-size: 15px; line-height: 1.8; color: rgba(245,230,180,0.6); margin-bottom: 40px;">
+      10 casos esperando por você. Cada um com pistas reais, suspeitos com segredos e uma solução que você não vai ver vir. A pergunta é: você tem o que é preciso para chegar até o Expresso Diamantina?
+    </p>
+    <a href="https://pay.kiwify.com.br/UNquxVF" target="_blank" class="btn-primary">Começar a Investigar</a>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<div class="footer">
+  Detetive por um Dia &nbsp;·&nbsp; Pack de Crimes e Mistérios &nbsp;·&nbsp; Produto Digital
+</div>
+
+</body>
+</html>
